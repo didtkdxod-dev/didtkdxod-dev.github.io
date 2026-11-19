@@ -1,0 +1,7 @@
+# 원본 단일 HTML (13.8MB, 이미지 base64 내장) — 로컬 보관용, 공개 저장소에 올리지 않는다
+_original/
+# 연락처·개인정보는 이 저장소에 두지 않는다 (workspace 저장소의 career-private/ 에 보관)
+private/
+*.txt
+Thumbs.db
+desktop.ini

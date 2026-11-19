@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yang Gi-Ryeong | Professional Engineering Portfolio</title>
+<meta name="description" content="회로 설계부터 펌웨어 개발, 현장 납품, 유지보수까지 임베디드 시스템 전 과정을 직접 수행해 온 엔지니어입니다. STM32·RP2040·ESP32 기반 펌웨어, KiCad PCB Artwork, RS-485·I²C·SPI 등 산업용 통신 인터페이스를 다룹니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="topbar"><div class="wrap">
+<a class="brand" href="#top">YANG GI-RYEONG</a>
+<span class="updated">Updated 2026-11-19</span>
+</div></nav>
+
+<main class="wrap" id="top">
+<header class="hero">
+<div class="eyebrow">High-Precision Systems &amp; Embedded Software Architect</div>
+<h1>YANG GI-RYEONG</h1>
+<p class="summary">회로 설계부터 펌웨어 개발, 현장 납품, 유지보수까지 임베디드 시스템 전 과정을 직접 수행해 온 엔지니어입니다. STM32·RP2040·ESP32 기반 펌웨어, KiCad PCB Artwork, RS-485·I²C·SPI 등 산업용 통신 인터페이스를 다룹니다.</p>
+<div class="stats"><div class="stat"><div class="value">2,000+</div><div class="label">열화상 모듈 출하</div></div><div class="stat"><div class="value">0.015%</div><div class="label">통신 오류율</div></div><div class="stat"><div class="value">0건</div><div class="label">24비트 로거 데이터 손실</div></div><div class="stat"><div class="value">5</div><div class="label">수행 프로젝트</div></div></div>
+</header>
+
+<nav class="toc" aria-label="프로젝트 목록"><a href="#datalogger-24bit"><span class="no">01</span><span class="t">Linux 기반 멀티채널 24비트 고속 데이터 로거</span><span class="p">2025.04 ~ 2025.08</span></a><a href="#thermal-monitoring"><span class="no">02</span><span class="t">열화상 기반 원격 다채널 모니터링 시스템</span><span class="p">2025.05 ~ 2026.01</span></a><a href="#scada-parser"><span class="no">03</span><span class="t">설비 통합 관제 시스템 — 다중 통신 프레임 통합 파서</span><span class="p">2025.06 ~ 2025.12</span></a><a href="#displacement-measurement"><span class="no">04</span><span class="t">Kxxx 고속 변위 동시계측 시스템</span><span class="p">2024.09 ~ 2025.05</span></a><a href="#scpi-oscilloscope"><span class="no">05</span><span class="t">오실로스코프 자동 로깅 인터페이스 (VISA·SCPI)</span><span class="p"></span></a></nav>
+
+<section class="project" id="datalogger-24bit">
+<div class="p-no">PROJECT 01</div><h2>Linux 기반 멀티채널 24비트 고속 데이터 로거</h2>
+<div class="facts"><span><b>회사</b>납텍</span><span><b>기간</b>2025.04 ~ 2025.08</span><span><b>역할</b>팀장 · 3인</span><span><b>고객사</b>삼xxx</span></div>
+<div class="chips"><span class="chip">24bit ADC</span><span class="chip">아날로그 MUX 설계</span><span class="chip">타이밍 정합</span><span class="chip">고가용성</span><span class="chip">무중단 운영</span><span class="chip">Raspberry Pi</span><span class="chip">KiCad PCB</span><span class="chip">C/C++</span><span class="chip">Python</span><span class="chip">Linux</span><span class="chip">system</span><span class="chip">MySQL</span></div>
+<p class="lead">산업 현장의 다양한 아날로그 센서 신호를 높은 분해능으로 장시간 안정적으로 수집·저장하는 Linux 기반 임베디드 데이터 로거입니다. 단순한 데이터 수집을 넘어 24비트 ADC의 고속 변환 타이밍과 아날로그 MUX의 채널 전환 settling time을 정밀하게 맞추는 것이 핵심 설계 과제였습니다. 채널 전환 후 신호가 안정화되기 전에 ADC가 샘플링하면 측정값에 오차가 생기기 때문에, 각 채널별 settling time을 실측하고 트리거 타이밍을 개별 캘리브레이션하는 방식으로 해결했습니다. 현장 무인 운영 환경을 전제로 설계되어 전원 장애나 프로세스 비정상 종료 상황에서도 데이터 손실 없이 복구되는 구조를 systemd 데몬·저널링·watchdog 헬스체크 조합으로 구현했습니다. CSV와 MySQL 이중 저장 구조로 데이터 손실을 이중으로 방지하고, 원격 펌웨어 업데이트 배포 시스템을 갖춰 출하 이후에도 현장 방문 없이 유지보수가 가능한 구조로 완성했습니다.</p>
+<div class="panels">
+<div class="panel"><h3>핵심 하드웨어 설계</h3><ul><li>24비트 ADC — 높은 분해능과 고속 변환 확보</li><li>ADC 변환 속도에 맞춘 MUX 스위칭 타이밍 설계</li><li>채널 전환 후 settling time 내 ADC 트리거 타이밍 정합</li><li>채널 간 크로스토크 최소화 회로 레이아웃</li><li>KiCad PCB Artwork 직접 설계·발주</li></ul></div>
+<div class="panel"><h3>신뢰성 및 SW 구조</h3><ul><li>서비스 데몬 — 시스템 재시작 시 자동 복구</li><li>저널링 기반 임시 저장 → 마지막 정상 상태 복구</li><li>헬스체크 기반 비정상 프로세스 자동 재기동</li><li>CSV + MySQL 이중 저장 구조</li><li>원격 펌웨어 업데이트 배포 시스템</li></ul></div>
+</div>
+<div class="sub">Key Troubleshooting</div>
+<div class="case"><h4>ADC·MUX 타이밍 불일치</h4><div class="cols"><div class="col bad"><small>Challenge</small>24비트 ADC의 빠른 변환 속도 대비 MUX 채널 전환 후 settling time이 충분히 확보되지 않아, 과도기 구간의 불안정한 신호를 샘플링하게 되면서 채널별 측정값 오차와 신뢰성 저하가 발생했습니다.</div><div class="col good"><small>Solution</small>각 MUX 채널의 settling time 실측 후 ADC 트리거 타이밍을 settling time 완료 이후로 지연 설정했습니다. 채널별 개별 캘리브레이션을 적용하여 전 채널에서 안정적인 24비트 분해능 수준의 측정값을 획득했습니다.</div></div></div>
+<div class="case"><h4>무인 운영 중 프로세스 비정상 종료</h4><div class="cols"><div class="col bad"><small>Challenge</small>장시간 무인 운영 환경에서 전원 순간 강하 또는 OS 예외로 프로세스가 비정상 종료 시 재기동 전까지 수집이 중단되고 종료 직전의 데이터가 유실되는 문제가 있었습니다.</div><div class="col good"><small>Solution</small>systemd 데몬 구조로 자동 재기동을 구현하고, 저널링으로 마지막 정상 상태 복구 및 watchdog으로 응답 없는 프로세스를 선제 감지하여 재기동하도록 했습니다. 적용 이후 데이터 손실 0건을 달성했습니다.</div></div></div>
+<div class="sub">Project Gallery</div><div class="gallery">
+<figure><img src="assets/img/datalogger-24bit/01.jpg" alt="사내 엑스포 출품" loading="lazy"><figcaption>사내 엑스포 출품</figcaption></figure>
+<figure><img src="assets/img/datalogger-24bit/02.png" alt="Linux 기반 멀티채널 24비트 고속 데이터 로거" loading="lazy"></figure>
+<figure><img src="assets/img/datalogger-24bit/03.png" alt="Linux 기반 멀티채널 24비트 고속 데이터 로거" loading="lazy"></figure>
+</div>
+</section>
+<section class="project" id="thermal-monitoring">
+<div class="p-no">PROJECT 02</div><h2>열화상 기반 원격 다채널 모니터링 시스템</h2>
+<div class="facts"><span><b>회사</b>납텍</span><span><b>기간</b>2025.05 ~ 2026.01</span><span><b>역할</b>팀장 · 3인</span><span><b>고객사</b>삼xxx (베트남 공장 — 약 2조 원 규모)</span></div>
+<div class="chips"><span class="chip">프로토콜 설계</span><span class="chip">방사율 보정</span><span class="chip">열화상 센서</span><span class="chip">검교정 총괄</span><span class="chip">STM32</span><span class="chip">KiCad PCB</span><span class="chip">RS-485</span><span class="chip">I²C</span><span class="chip">C/C++</span><span class="chip">Python</span><span class="chip">커스텀 프로토콜</span><span class="chip">CRC</span></div>
+<p class="lead">베트남 디스플레이 제조 공장의 검사 공정 전체에 적용된 비접촉 열화상 온도 계측 자동화 시스템입니다. STM32 기반 펌웨어 설계부터 통신 프로토콜 직접 설계, 데이터시트·검교정·인증 문서 직접 제작, 세라믹 소재 타부서 확장까지 전 과정 총괄했습니다. 공장 전체 검사 공정에 2,000대 이상 일괄 납품했습니다.</p>
+<div class="panels">
+<div class="panel"><h3>하드웨어 설계</h3><ul><li>STM32 MCU 기반 펌웨어 설계 및 구현</li><li>열화상 센서 I²C 인터페이스 회로 설계</li><li>전원 규제정류·역극성·과전류 보호 회로</li><li>KiCad 기반 PCB Artwork 직접 설계</li><li>다채널 허브 구조 동시 수신 회로</li></ul></div>
+<div class="panel"><h3>문서화 총괄</h3><ul><li>제품 데이터시트 직접 설계·제작</li><li>검교정 문서(Calibration Certificate) 직접 제작·총괄</li><li>인증(Certi) 문서 레이아웃 및 내용 직접 작성</li><li>납품 운영 매뉴얼 작성·품질 검증 절차 수립</li><li>2,000대+ 전수 검교정 원칙 고수·완수</li></ul></div>
+<div class="panel"><h3>성과</h3><ul><li>2,000+ 대 출하</li><li>~6억원 매출 기여</li><li>0.015% 통신 오류율</li><li>2개 부서 도입 확정</li></ul></div>
+</div>
+<div class="sub">Key Troubleshooting</div>
+<div class="case"><h4>I²C 10m 연장 불가</h4><div class="cols"><div class="col bad"><small>Challenge</small>열화상 센서가 I²C 출력 방식이었으나, 사내에서 리피터 없이 I²C 라인을 그대로 10m 연장하자는 의견이 있었습니다. 신호 감쇠와 노이즈로 통신이 불가능하다고 판단했으나 실제 적용 후 통신 불가를 확인했습니다.</div><div class="col good"><small>Solution</small>통신 방식을 RS-485 기반 커스텀 프로토콜로 전면 수정했습니다. I²C 출력을 STM32에서 수신한 뒤 RS-485로 변환·전송하는 구조로 재설계하여 10m 이상 안정적 통신을 달성했습니다.</div></div></div>
+<div class="case"><h4>고속 영상 데이터 전송 시 누락 반복</h4><div class="cols"><div class="col bad"><small>Challenge</small>열화상 영상 데이터 특성상 고속 전송이 필요했으나, 기존 Modbus 방식으로는 프레임 구조의 한계로 데이터 누락이 반복 발생했습니다. Modbus의 고정 프레임 구조가 대용량 스트리밍 환경에 부적합한 것이 원인이었습니다.</div><div class="col good"><small>Solution</small>Modbus 방식을 버리고 영상 데이터 스트리밍에 최적화된 커스텀 프로토콜을 직접 설계했습니다. CRC 기반 오류 검출, 패킷 단위 ACK·재전송을 적용하여 고속 전송 환경에서 오류율을 0.015%까지 감소시켰습니다.</div></div></div>
+<div class="case"><h4>세라믹 소재 측정 요청 (타부서)</h4><div class="cols"><div class="col bad"><small>Challenge</small>디스플레이 패널용 제품에 세라믹 소재 측정 적용 요청이 있었습니다. 소재별 방사율 차이로 기존 보정값 적용이 불가능한 상황이었습니다.</div><div class="col good"><small>Solution</small>세라믹 시료를 직접 수급하여 다포인트 온도 측정을 수행했습니다. 실측으로 도출한 보정 계수를 시스템에 적용하고 분석 자료를 정리하여 프레젠테이션을 진행했습니다. 실증 데이터 기반으로 타부서 도입 결정을 이끌어냈습니다.</div></div></div>
+<div class="sub">시스템 인터페이스 (UI)</div><div class="gallery">
+<figure><img src="assets/img/thermal-monitoring/01.jpg" alt="통합 대시보드" loading="lazy"><figcaption>통합 대시보드</figcaption></figure>
+</div>
+<div class="sub">H/W 설계 (PCB Artwork)</div><div class="gallery">
+<figure><img src="assets/img/thermal-monitoring/02.png" alt="camera" loading="lazy"><figcaption>camera</figcaption></figure>
+<figure><img src="assets/img/thermal-monitoring/03.png" alt="hub" loading="lazy"><figcaption>hub</figcaption></figure>
+<figure><img src="assets/img/thermal-monitoring/04.png" alt="sensor" loading="lazy"><figcaption>sensor</figcaption></figure>
+</div>
+<div class="sub">품질 검증 및 인증 (Verification)</div><div class="gallery">
+<figure><img src="assets/img/thermal-monitoring/05.png" alt="열화상 기반 원격 다채널 모니터링 시스템" loading="lazy"></figure>
+<figure><img src="assets/img/thermal-monitoring/06.png" alt="열화상 기반 원격 다채널 모니터링 시스템" loading="lazy"></figure>
+</div>
+<div class="sub">제품 카탈로그 미리보기</div><div class="gallery">
+<figure><img src="assets/img/thermal-monitoring/07.png" alt="제품 카탈로그" loading="lazy"><figcaption>제품 카탈로그</figcaption></figure>
+<figure><img src="assets/img/thermal-monitoring/08.png" alt="제품 카탈로그" loading="lazy"><figcaption>제품 카탈로그</figcaption></figure>
+</div>
+<a class="btn" href="assets/files/thermal-monitoring-catalog.pdf" download="카탈로그.pdf">Download Full Product Catalog (PDF)</a>
+</section>
+<section class="project" id="scada-parser">
+<div class="p-no">PROJECT 03</div><h2>설비 통합 관제 시스템 — 다중 통신 프레임 통합 파서</h2>
+<div class="facts"><span><b>회사</b>납텍</span><span><b>기간</b>2025.06 ~ 2025.12</span><span><b>역할</b>팀장</span><span><b>고객사</b>산업 설비 제조·운영 고객 (다수 현장)</span></div>
+<div class="chips"><span class="chip">Modbus RTU/ASCII/TCP</span><span class="chip">BCC 프레임</span><span class="chip">커스텀 프레임</span><span class="chip">다중 프로토콜</span><span class="chip">SCADA</span><span class="chip">RS-485/422</span><span class="chip">Python</span><span class="chip">MySQL</span><span class="chip">Linux</span><span class="chip">WebSocket</span></div>
+<p class="lead">제조 현장에 설치된 다양한 제조사의 설비를 단일 관제 화면에서 통합 모니터링하기 위한 관제 시스템입니다. 납품 현장마다 설비 제조사가 달라 Modbus RTU, Modbus ASCII, Modbus TCP, BCC 프레임, 완전 비표준 커스텀 프레임 등 다양한 통신 규격이 혼재했는데, 설비마다 별도 변환 장치를 붙이는 방식은 구성 복잡도와 유지보수 비용을 크게 높이기 때문에 현장에서 수신되는 원시 바이트 스트림을 직접 역분석하여 모든 프레임을 수용하는 통합 파서를 직접 설계·구현했습니다. 수신 데이터에서 프레임 종류를 자동 판별하는 로직을 포함해 어떤 현장 설비도 추가 하드웨어 없이 직접 연동 가능한 구조를 완성했습니다. 실시간 수집·처리·DB 저장 파이프라인 위에 임계값 기반 알람·이벤트 처리, 그래프·카드뷰 웹 대시보드, 필터 기반 화면 구성, 논리적 위치 탐색 기능까지 운영자 중심의 UX를 함께 설계했습니다.</p>
+<div class="panels">
+<div class="panel"><h3>통신 프레임 파서 설계</h3><ul><li>Modbus RTU — 슬레이브 주소·기능코드·CRC16</li><li>Modbus ASCII — LRC 체크섬 기반 파싱</li><li>Modbus TCP — MBAP 헤더 포함 이더넷 프레임</li><li>BCC(Block Check Character) 프레임 파싱</li><li>현장 전용 커스텀 프레임 역분석·파싱 구현</li><li>수신 데이터 프레임 종류 자동 판별</li></ul></div>
+<div class="panel"><h3>관제 시스템 구현</h3><ul><li>실시간 수집·처리·DB 저장 파이프라인</li><li>임계값 기반 알람·이벤트 처리 로직</li><li>그래프·카드뷰 웹 대시보드 시각화</li><li>필터 기반 화면 구성·논리적 위치 탐색</li><li>이력 조회 및 데이터 내보내기 기능</li></ul></div>
+</div>
+<div class="sub">Key Troubleshooting</div>
+<div class="case"><h4>현장마다 다른 통신 프레임 혼재</h4><div class="cols"><div class="col bad"><small>Challenge</small>납품 현장마다 설비 제조사가 달라 Modbus RTU, ASCII, TCP, BCC, 비표준 커스텀 프레임이 혼재되어 있었습니다. 설비별로 변환 장치를 추가할 경우 구성 복잡도와 유지보수 비용이 급증하는 문제가 있었습니다.</div><div class="col good"><small>Solution</small>원시 바이트 스트림을 직접 역분석하여 각 프레임 구조를 파악했습니다. Modbus 3종 + BCC + 커스텀 프레임을 모두 수용하고 프레임 종류를 자동 판별하는 통합 파서를 설계하여, 추가 하드웨어 없이 어떤 현장도 직접 연동이 가능하도록 구현했습니다.</div></div></div>
+<div class="sub">Project Gallery</div><div class="gallery">
+<figure><img src="assets/img/scada-parser/01.png" alt="설비 통합 관제 시스템 — 다중 통신 프레임 통합 파서" loading="lazy"></figure>
+</div>
+</section>
+<section class="project" id="displacement-measurement">
+<div class="p-no">PROJECT 04</div><h2>Kxxx 고속 변위 동시계측 시스템</h2>
+<div class="facts"><span><b>기간</b>2024.09 ~ 2025.05</span><span><b>역할</b>단독 · 6개월 라이브 협업</span><span><b>고객사</b>Kxxx (한xxx 연구실)</span></div>
+<div class="chips"><span class="chip">신호 분배 회로</span><span class="chip">RS-422</span><span class="chip">고속 ADC</span><span class="chip">KiCad PCB</span><span class="chip">C/C++</span><span class="chip">고속 신호 수집</span><span class="chip">채널 동기화</span></div>
+<p class="lead">한xxx 연구실과 6개월간 라이브 협업하며 고속 변위 신호를 안정적으로 수집하고 다수의 계측기에 동시에 분배하는 신호 분배 시스템을 단독으로 설계·구축·납품했습니다. 단일 고속 신호를 여러 채널로 나눠 동시에 공급할 때 분배 경로별 임피던스 불일치로 채널 간 진폭·위상 편차가 발생하는 문제가 핵심 과제였고, 각 경로의 임피던스를 정합시키는 버퍼 회로 설계와 PCB 레이아웃에서의 신호 경로 길이 균등화로 해결했습니다. 요구사항이 빠르게 바뀌는 연구 환경 특성상 6개월 내내 연구실과 실시간 소통하며 사양 변경을 즉시 반영했고, 오실로스코프로 파형을 직접 확인하며 반복 수정하는 방식으로 전 채널 균등 분배 달성 및 동시계측 신뢰성을 확보했습니다.</p>
+<div class="panels">
+<div class="panel"><h3>기술 구현</h3><ul><li>고속 신호 수집 시 채널 간 타이밍 오차 최소화</li><li>다채널 동시 입력을 위한 신호 분배 회로 설계</li><li>고속 환경 신호 감쇠·노이즈 제어</li><li>RS-422 기반 고속 장거리 통신 구현</li></ul></div>
+<div class="panel"><h3>협업 방식</h3><ul><li>연구실과 실시간 소통으로 요구사항 즉시 반영</li><li>6개월 라이브 환경 지속 성능 개선</li><li>단독 설계·제작·납품 전 과정 책임</li></ul></div>
+</div>
+<div class="sub">Key Troubleshooting</div>
+<div class="case"><h4>신호 분배 시 채널 간 편차 발생</h4><div class="cols"><div class="col bad"><small>Challenge</small>단일 고속 신호를 다수 계측기에 분배 시 경로별 임피던스 불일치로 채널별 신호 진폭·위상 편차 발생하여 동시계측 결과의 채널 간 비교 신뢰성이 저하되는 문제가 있었습니다.</div><div class="col good"><small>Solution</small>임피던스 정합 버퍼 회로 설계 및 PCB 레이아웃에서 채널별 신호 경로 길이 균등화 작업을 진행했습니다. 오실로스코프로 채널 간 파형 편차를 직접 측정·검증하며 반복 수정하여 전 채널 균등 분배를 달성했습니다.</div></div></div>
+</section>
+<section class="project" id="scpi-oscilloscope">
+<div class="p-no">PROJECT 05</div><h2>오실로스코프 자동 로깅 인터페이스 (VISA·SCPI)</h2>
+<div class="facts"></div>
+<div class="chips"><span class="chip">VISA</span><span class="chip">SCPI</span><span class="chip">오실로스코프</span><span class="chip">파형 분석</span><span class="chip">계측 자동화</span><span class="chip">아날로그 신호 해석</span><span class="chip">Python</span><span class="chip">PyQt</span></div>
+<p class="lead">계측 장비의 반복 수동 조작을 완전히 자동화하기 위해 VISA·SCPI 국제 표준 프로토콜을 기반으로 오실로스코프와 PC를 직접 연동하는 자동화 인터페이스를 개발했습니다. 기존에는 작업자가 수동으로 트리거를 설정하고 측정값을 기록하는 과정에서 타이밍 편차와 파일 저장 누락이 반복되어 측정 재현성 확보가 어려웠는데, SCPI 명령 자동 전송 기반의 무인 측정 루프를 구현하여 이 문제를 해결했습니다. 파일명에 타임스탬프와 측정 조건 메타데이터를 자동으로 포함시키는 구조를 설계해 데이터 무결성을 확보했고, PyQt 기반 모니터링 인터페이스를 통해 작업자가 진행 상황을 실시간으로 확인할 수 있도록 했습니다. 이 프로젝트를 통해 오실로스코프 파형을 직접 분석하며 아날로그 신호 수준에서 통신 타이밍 오류, 전원 노이즈 등 물리 계층 문제를 진단하는 역량을 실무에서 체득했습니다.</p>
+<div class="panels">
+<div class="panel"><h3>자동화 파이프라인</h3><ul><li>VISA 드라이버 기반 계측 장비 PC 연동</li><li>SCPI 명령 자동 전송 → 트리거·측정·저장 무인 루프</li><li>파일명·메타데이터 구조 설계로 무결성 확보</li><li>PyQt 기반 실시간 모니터링 인터페이스</li></ul></div>
+<div class="panel"><h3>신호 분석 역량</h3><ul><li>오실로스코프 파형 직접 확인·아날로그 신호 해석</li><li>통신 타이밍 오류·전원 노이즈 물리 계층 진단</li><li>디지털 통신 오류의 하드웨어 수준 원인 추적 가능</li></ul></div>
+</div>
+<div class="sub">Key Troubleshooting</div>
+<div class="case"><h4>수동 반복 계측의 재현성 부족</h4><div class="cols"><div class="col bad"><small>Challenge</small>수동 반복 조작 과정에서 트리거 타이밍 편차와 파일 저장 누락이 발생했습니다. 측정 결과 재현성 확보가 어렵고 대량 측정 시 작업 시간이 과다하게 소요되는 문제가 있었습니다.</div><div class="col good"><small>Solution</small>SCPI 기반 무인 측정 루프 구현으로 사람의 개입 없이 동일 조건 반복 측정이 가능하도록 했습니다. 타임스탬프와 측정 조건 메타데이터 자동 포함 구조로 재현성 및 무결성을 동시에 확보했으며 측정 시간을 대폭 단축했습니다.</div></div></div>
+<div class="sub">Project Gallery</div><div class="gallery">
+<figure><img src="assets/img/scpi-oscilloscope/01.jpg" alt="오실로스코프 자동 로깅 인터페이스 (VISA·SCPI)" loading="lazy"></figure>
+<figure><img src="assets/img/scpi-oscilloscope/02.jpg" alt="오실로스코프 자동 로깅 인터페이스 (VISA·SCPI)" loading="lazy"></figure>
+</div>
+</section>
+
+<footer>
+<div class="name">YANG GI-RYEONG</div>
+<div>Focused on Precision, Stability, and Innovation.</div>
+</footer>
+</main>
+
+<dialog class="lightbox" id="lightbox"><img alt=""></dialog>
+<script>
+const box = document.getElementById("lightbox"), big = box.querySelector("img");
+document.querySelectorAll(".gallery img").forEach(function (img) {
+  img.addEventListener("click", function () { big.src = img.src; big.alt = img.alt; box.showModal(); });
+});
+box.addEventListener("click", function () { box.close(); });
+</script>
+</body>
+</html>
