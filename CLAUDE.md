@@ -19,6 +19,7 @@ GitHub Pages 로 공개하는 정적 사이트. **이 폴더의 모든 내용은
 `id`(URL 앵커로 노출되므로 고객사명을 넣지 않는다), `visible`(false 면 페이지에서 제외), `title`, `company`, `period`, `role`, `client`, `tech[]`, `hero`,
 `blocks[{title, lines[]}]`, `troubleshooting[{title, challenge, solution}]`,
 `galleries[{category, images[{file, caption}]}]`, `download{file, filename, label}`(선택)
+`resume`(경력·이력서 섹션): `skills[]`, `experience[{company, dept, position, field, period, duration, desc?, projects?[id]}]`, `education[]`, `training[]`, `certs[]`, `about[{title,text}]`. **생년·주소·희망연봉은 넣지 않는다.** 연락처는 `site.contact` 에 인코딩 값으로만 둔다.
 비어 있는 필드는 화면에서 생략된다. `site` 에는 `name`, `tagline`, `title`, `summary`, `highlights[{value,label}]`, `footer`.
 
 ## 갱신 절차
@@ -31,7 +32,7 @@ GitHub Pages 로 공개하는 정적 사이트. **이 폴더의 모든 내용은
 
 ## 공개 전 확인 (반드시)
 
-- **연락처(전화·주소·이메일)는 이 저장소에 넣지 않는다.** 원본은 workspace 저장소의 `E:\workspace\career-private\` 에 있다.
+- **연락처는 전화·이메일만 공개한다 (2026-12-22 사용자 결정).** `site.contact` 에 '뒤집기 + base64' 로 인코딩해 두고 브라우저 스크립트가 복원한다. 평문으로 저장소·HTML 에 쓰지 않는다. 주소는 공개하지 않는다. 원본은 workspace 저장소의 `career-private/` 에 있다.
 - **고객사명은 앞 글자 + `xxx` 로 표기한다** (예: `삼xxx`, `Kxxx`). 풀네임은 이 저장소 어디에도 쓰지 않는다 (CLAUDE.md·주석·커밋 메시지 포함). 텍스트뿐 아니라 **이미지 안의 로고·문구**도 확인해서 모자이크한다. 실명 목록은 `career-private/` 에만 둔다.
 - 사진은 EXIF(GPS) 를 반드시 제거한다 (`sanitize_images.py` 가 처리). 사람 얼굴이 있는 사진은 사용자에게 확인한다.
 - 매출·계약 규모, 제품 카탈로그 PDF, 내부 사진은 **사용자 확인 없이 새로 공개하지 않는다.** 확신이 없으면 `visible: false` 로 두고 묻는다.
@@ -42,7 +43,8 @@ GitHub Pages 로 공개하는 정적 사이트. **이 폴더의 모든 내용은
 
 - 저장소 이름: `didtkdxod-dev.github.io` (GitHub 사용자 사이트 → `https://didtkdxod-dev.github.io`)
 - 공개 저장소여야 무료 Pages 로 서비스된다. Git LFS 는 쓰지 않는다 (Pages 가 LFS 파일을 서빙하지 못함).
-- 아직 원격 저장소 미생성 (2026-11-19 기준 로컬에서만 구성).
+- 2026-11-19 배포 완료. 푸시하면 Pages 가 자동 빌드한다 (보통 1분 이내). 이력서에 적는 주소는 `github.io` 주소이며, `github.com` 저장소 주소(파일 목록만 보임)를 쓰면 안 된다.
+- 커밋 작성자 이메일은 이 저장소 로컬 설정으로 GitHub noreply 주소를 쓴다 (공개 저장소라 실제 이메일이 노출되므로 바꾸지 않는다).
 
 ## 확정된 공개 정책 (2026-11-19, 사용자 결정)
 
