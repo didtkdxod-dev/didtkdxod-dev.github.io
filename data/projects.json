@@ -1,8 +1,8 @@
 {
   "site": {
-    "name": "YANG GI-RYEONG",
+    "name": "YANG KI RYOUNG",
     "tagline": "High-Precision Systems & Embedded Software Architect",
-    "title": "Yang Gi-Ryeong | Professional Engineering Portfolio",
+    "title": "Yang Ki Ryoung | Professional Engineering Portfolio",
     "footer": "Focused on Precision, Stability, and Innovation.",
     "summary": "회로 설계부터 펌웨어 개발, 현장 납품, 유지보수까지 임베디드 시스템 전 과정을 직접 수행해 온 엔지니어입니다. STM32·RP2040·ESP32 기반 펌웨어, KiCad PCB Artwork, RS-485·I²C·SPI 등 산업용 통신 인터페이스를 다룹니다.",
     "highlights": [
